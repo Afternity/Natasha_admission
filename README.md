@@ -10,7 +10,7 @@
 
 При запуске приложение использует SQLite. База хранится в %LOCALAPPDATA%\SportApp.Belaya\Demo\Sport.demo.ages.db. Если файла нет, приложение создаёт его и добавляет учебные данные.
 
-Для запуска из Visual Studio откройте [решение Admission](wpf/Admission.slnx).
+Для сборки требуется .NET 9 SDK. Для запуска из Visual Studio откройте [решение Admission](wpf/Admission.slnx).
 
 ## Учебная база магазина SQLite
 
