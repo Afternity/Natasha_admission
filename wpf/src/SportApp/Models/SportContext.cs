@@ -17,24 +17,17 @@ public class SportContext : DbContext
             return;
         }
 
-        if (App.IsDemoMode)
+        var dataDirectory = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "SportApp.Belaya", "Demo");
+        Directory.CreateDirectory(dataDirectory);
+
+        var connectionString = new SqliteConnectionStringBuilder
         {
-            var dataDirectory = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "SportApp.Belaya", "Demo");
-            Directory.CreateDirectory(dataDirectory);
-
-            var connectionString = new SqliteConnectionStringBuilder
-            {
-                DataSource = Path.Combine(dataDirectory, "Sport.demo.ages.db"),
-                ForeignKeys = true
-            };
-            optionsBuilder.UseSqlite(connectionString.ToString());
-            return;
-        }
-
-        optionsBuilder.UseSqlServer(
-            @"Server=.;Initial Catalog=Sport;Integrated Security=True;TrustServerCertificate=True");
+            DataSource = Path.Combine(dataDirectory, "Sport.demo.ages.db"),
+            ForeignKeys = true
+        };
+        optionsBuilder.UseSqlite(connectionString.ToString());
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

@@ -1,7 +1,7 @@
 ﻿[Setup]
 AppId=SportApp.Exam.Belaya
 AppName=SportApp Belaya
-AppVersion=1.1.0
+AppVersion=1.2.0
 DefaultDirName={localappdata}\Programs\SportApp.Belaya
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
@@ -26,9 +26,7 @@ Source: "..\publish\app\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdir
 
 [Icons]
 Name: "{autoprograms}\SportApp Belaya"; Filename: "{app}\Admission.exe"
-Name: "{autoprograms}\SportApp Belaya - демонстрация"; Filename: "{app}\Admission.exe"; Parameters: "--demo"
 Name: "{autodesktop}\SportApp Belaya"; Filename: "{app}\Admission.exe"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\Admission.exe"; Description: "{cm:LaunchProgram,SportApp Belaya}"; Flags: nowait postinstall skipifsilent
-Filename: "{app}\Admission.exe"; Parameters: "--demo"; Description: "Запустить SportApp Belaya в режиме демонстрации"; Flags: nowait postinstall skipifsilent unchecked

@@ -25,13 +25,9 @@ public partial class MainPage : Page
         }
         catch (Exception ex)
         {
-            StatusText.Text = App.IsDemoMode
-                ? "Не удалось открыть базу SQLite"
-                : "Нет подключения к SQL Server";
+            StatusText.Text = "Не удалось открыть базу SQLite";
 
-            var message = App.IsDemoMode
-                ? "Проверьте доступ к папке SportApp.Belaya\\Demo в профиле Windows."
-                : "Проверьте, что SQL Server запущен и доступен. Для показа без SQL Server запустите SportApp в режиме демонстрации.";
+            const string message = "Проверьте доступ к папке данных приложения в профиле Windows.";
 
             MessageBox.Show(
                 $"{StatusText.Text}. {message}\n\n{ex.Message}",

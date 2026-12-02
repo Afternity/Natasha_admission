@@ -9,11 +9,6 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        if (App.IsDemoMode)
-        {
-            Title = "SportApp — демонстрация (SQLite)";
-        }
-
         Loaded += MainWindow_OnLoaded;
     }
 
